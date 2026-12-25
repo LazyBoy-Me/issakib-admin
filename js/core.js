@@ -308,12 +308,14 @@ function setFbPill() {
   pill.textContent = text;
   pill.title = fb.error || 'Firebase RTDB: ' + CFG.databaseURL;
 }
-function setApiState(ok, note = '') {
-  apiState.ok = ok; apiState.note = note;
+function setApiState(state, note = '') {
+  // state: true | 'live' (direct response), 'snapshot' (GitHub Actions copy), false (unreachable), null (unknown)
+  const norm = state === true ? 'live' : state === 'live' || state === 'snapshot' || state === false ? state : null;
+  apiState.ok = norm; apiState.note = note;
   const pill = $('#api-pill');
   if (!pill) return;
-  pill.className = 'pill ' + (ok === false ? 'off' : ok === true ? '' : 'cyan');
-  pill.textContent = ok === false ? '● app api off' : '● app api live';
+  pill.className = 'pill ' + (norm === false ? 'off' : norm === 'snapshot' ? 'warn' : norm === 'live' ? '' : 'cyan');
+  pill.textContent = norm === false ? '● app api off' : norm === 'snapshot' ? '● app api snapshot' : norm === 'live' ? '● app api live' : '● app api';
   pill.title = note || CFG.apiBase;
 }
 
@@ -392,12 +394,29 @@ async function appApi(method, path, { body, key } = {}) {
   return { status: res.status, ok: res.ok, data, text, ms };
 }
 
-const liveConfig = { data: null, at: 0, error: '', status: null, ms: null };
+const liveConfig = { data: null, at: 0, error: '', status: null, ms: null, source: '', fetchedAt: null, liveError: '' };
 let cfgPromise = null;
+
+// Static copy kept fresh by .github/workflows/config-snapshot.yml. Served from
+// the same origin, so it works even when issakib.shop blocks a direct browser
+// request (CORS preflight / WAF / rate limit).
+async function fetchConfigSnapshot() {
+  try {
+    const u = new URL('data/config.json', location.href);
+    u.searchParams.set('t', String(Date.now()));
+    const res = await fetch(u.toString(), { cache: 'no-store' });
+    if (!res.ok) return null;
+    const snap = await res.json();
+    if (snap && snap.config && snap.config.ok) return snap;
+  } catch (e) {}
+  return null;
+}
+
 async function fetchLiveConfig(force = false) {
-  if (!force && liveConfig.data && Date.now() - liveConfig.at < 60000) return liveConfig;
+  if (!force && liveConfig.data && liveConfig.source === 'live' && Date.now() - liveConfig.at < 60000) return liveConfig;
   if (!force && cfgPromise) return cfgPromise;
   const run = (async () => {
+    let directError = '';
     try {
       const r = await appApi('GET', '/api/app/config');
       if (r.data && r.data.ok) {
@@ -405,13 +424,38 @@ async function fetchLiveConfig(force = false) {
         liveConfig.error = '';
         liveConfig.status = r.status;
         liveConfig.ms = r.ms;
-      } else {
-        liveConfig.error = (r.data && (r.data.error || r.data.code)) || ('HTTP ' + r.status);
-        liveConfig.status = r.status;
+        liveConfig.source = 'live';
+        liveConfig.fetchedAt = null;
+        liveConfig.liveError = '';
+        liveConfig.at = Date.now();
+        setApiState('live', `HTTP ${r.status} · ${r.ms} ms`);
+        return liveConfig;
       }
+      directError = (r.data && (r.data.error || r.data.message || r.data.code)) || ('HTTP ' + r.status);
+      liveConfig.status = r.status;
     } catch (e) {
-      liveConfig.error = e.message || String(e);
+      directError = e.message || String(e);
       liveConfig.status = null;
+    }
+    // Direct call failed — fall back to the scheduled snapshot.
+    const snap = await fetchConfigSnapshot();
+    if (snap) {
+      liveConfig.data = snap.config;
+      liveConfig.error = '';
+      liveConfig.status = 'snapshot';
+      liveConfig.ms = null;
+      liveConfig.source = 'snapshot';
+      liveConfig.fetchedAt = snap.fetchedAt || null;
+      liveConfig.liveError = directError;
+      liveConfig.at = Date.now();
+      setApiState('snapshot', `Direct request failed (${directError}) — showing snapshot from ${snap.fetchedAt || 'unknown time'}`);
+    } else {
+      liveConfig.data = null;
+      liveConfig.source = '';
+      liveConfig.fetchedAt = null;
+      liveConfig.error = directError;
+      liveConfig.liveError = directError;
+      setApiState(false, directError);
     }
     liveConfig.at = Date.now();
     return liveConfig;

@@ -34,9 +34,12 @@ async function renderDashboard(view) {
   const fbText = connected ? 'Live' : locked ? 'Locked' : fb.status === 'connecting' ? '…' : 'Offline';
   const fbCls = connected ? 'green' : locked ? 'yellow' : 'red';
   const fbSub = connected ? `${fb.latencyMs} ms · ${fb.keys.length} root node${fb.keys.length === 1 ? '' : 's'}` : 'owner token required';
-  const apiText = cfg ? 'Online' : (cfgRes.error ? 'Offline' : '—');
-  const apiCls = cfg ? 'green' : 'red';
-  const apiSub = cfg ? `${cfgRes.ms ?? liveConfig.ms ?? '—'} ms · signed app headers` : (cfgRes.error || 'no response');
+  const cfgIsSnapshot = cfg && liveConfig.source === 'snapshot';
+  const apiText = cfg ? (cfgIsSnapshot ? 'Snapshot' : 'Online') : (cfgRes.error ? 'Offline' : '—');
+  const apiCls = cfg ? (cfgIsSnapshot ? 'yellow' : 'green') : 'red';
+  const apiSub = cfg
+    ? (cfgIsSnapshot ? `GitHub snapshot · ${fmtWhen(liveConfig.fetchedAt)}` : `${cfgRes.ms ?? liveConfig.ms ?? '—'} ms · signed app headers`)
+    : (cfgRes.error || 'no response');
   const latest = cfg && cfg.update ? cfg.update.latest_code : null;
   const maint = cfg ? (cfg.maintenance ? 'ON' : 'OFF') : '—';
   const ttsLimit = cfg && cfg.limits && cfg.limits.tts_max_chars !== undefined ? String(cfg.limits.tts_max_chars) : '—';
@@ -48,7 +51,7 @@ async function renderDashboard(view) {
       <p>Admin for the <b>issakib</b> Firebase project (RTDB <code class="inline-code">${esc(DB.replace('https://', ''))}</code>) plus the real IS FF VOICE app backend on <code class="inline-code">issakib.shop</code>. No build step — straight REST from this page.</p>
       <div class="chips">
         ${badge(connected ? 'ok' : locked ? 'warn' : 'err', 'firebase ' + fb.status)}
-        ${badge(cfg ? 'ok' : 'err', 'app api ' + (cfg ? 'online' : 'offline'))}
+        ${badge(cfg ? (cfgIsSnapshot ? 'warn' : 'ok') : 'err', 'app api ' + (cfg ? (cfgIsSnapshot ? 'snapshot' : 'online') : 'offline'))}
         <span class="tag">project ${esc(CFG.projectId)}</span>
         <span class="tag">app v${esc(CFG.versionName)} (${esc(CFG.versionCode)})</span>
         <span class="tag">${esc(CFG.packageName)}</span>
@@ -97,9 +100,10 @@ async function renderDashboard(view) {
 
     <div class="card">
       <div class="section-head">
-        <div><h2>Live app status</h2><div class="hint">Fetched from <code class="inline-code">issakib.shop/api/app/config</code> with the official app signature headers</div></div>
+        <div><h2>Live app status</h2><div class="hint">Source: <code class="inline-code">issakib.shop/api/app/config</code> with the official app signature headers</div></div>
         <a class="btn sm" href="#/config">Open Live Config</a>
       </div>
+      ${cfgIsSnapshot ? `<div class="notice warn"><b>Showing a snapshot</b> fetched ${esc(fmtWhen(liveConfig.fetchedAt))} by the scheduled GitHub Action — this browser's direct request to issakib.shop failed (${esc(liveConfig.liveError || 'blocked')}).</div>` : ''}
       ${cfg ? `
         <div class="cfg-grid">
           <div class="cfg-card">
@@ -184,11 +188,14 @@ function paintConfig(view, res, force) {
   const links = Object.entries(cfg.links || {});
   const tutorials = Array.isArray(cfg.tutorials) ? cfg.tutorials : [];
   const ticker = Array.isArray(cfg.ticker) ? cfg.ticker : [];
+  const srcLine = liveConfig.source === 'snapshot'
+    ? `snapshot fetched ${esc(fmtWhen(liveConfig.fetchedAt))} by GitHub Actions`
+    : `live fetch ${esc(fmtWhen(liveConfig.at))}${liveConfig.ms !== null && liveConfig.ms !== undefined ? ` · ${esc(liveConfig.ms)} ms` : ''}`;
   view.innerHTML = `
     <div class="section-head">
       <div>
         <h2>Live App Config</h2>
-        <div class="hint">Read-only mirror of <code class="inline-code">${esc(CFG.apiBase)}/api/app/config</code> · fetched ${esc(fmtWhen(liveConfig.at))}</div>
+        <div class="hint">Read-only mirror of <code class="inline-code">${esc(CFG.apiBase)}/api/app/config</code> · ${srcLine}</div>
       </div>
       <div class="actions">
         <button class="btn sm" data-cfg="refresh" type="button">Refresh</button>
@@ -197,6 +204,7 @@ function paintConfig(view, res, force) {
         <button class="btn sm primary" data-cfg="snapshot" type="button" ${connected ? '' : 'disabled title="Connect Firebase first"'}>Store snapshot in Firebase</button>
       </div>
     </div>
+    ${liveConfig.source === 'snapshot' ? `<div class="notice warn"><b>Showing the GitHub Actions snapshot</b> fetched ${esc(fmtWhen(liveConfig.fetchedAt))}. This browser's direct request to issakib.shop failed: ${esc(liveConfig.liveError || 'blocked')}. Press <b>Refresh</b> to retry the live call.</div>` : ''}
     ${res.error ? `<div class="notice warn">Showing the last cached copy — latest request failed: ${esc(res.error)}</div>` : ''}
     ${cfg.maintenance ? `<div class="notice warn"><b>Maintenance is ON.</b> Message: ${esc(cfg.maintenance_message || '—')}</div>` : ''}
     ${update.on ? `<div class="notice warn"><b>Force update is ON.</b> App code ${esc(CFG.versionCode)} vs latest code ${esc(update.latest_code)} (${esc(update.latest_name || '')}).</div>` : ''}

@@ -1,0 +1,57 @@
+{
+  "fetchedAt": "2026-12-25T04:16:56.331Z",
+  "source": "seed",
+  "config": {
+    "ok": true,
+    "maintenance": false,
+    "maintenance_message": "The app is under maintenance. Please try again shortly.",
+    "update": {
+      "on": true,
+      "latest_code": 10,
+      "latest_name": "2.8",
+      "url": "https://t.me/issakib/158",
+      "message": "🔄 নতুন ভার্সন 2.8 এসেছে!\r\nআগের অ্যাপটি আনইনস্টল করে নিন, তারপর নতুন অ্যাপটি ইনস্টল করুন।\r\nকোনো সমস্যা হলে টেলিগ্রামে গিয়ে সার্চ করুন: issakib\r\n\r\n🔄 नया वर्ज़न 2.8 आ गया है!\r\nपहले पुराना ऐप अनइंस्टॉल करें, फिर नया ऐप इंस्टॉल करें।\r\nकोई समस्या हो तो टेलीग्राम पर जाकर सर्च करें: issakib\r\n\r\n🔄 New version 2.8is here!\r\nPlease uninstall the old app first, then install the new one.\r\nIf you face any problem, search on Telegram: issakib"
+    },
+    "message": null,
+    "ticker": [],
+    "labels": {
+      "title": "IS FF VOICE",
+      "subtitle": "Gaming Voice Soundboard",
+      "made_with": "Made with by IS SAKIB",
+      "telegram": "Telegram: issakib",
+      "watermark": "Telegram: issakib"
+    },
+    "links": {
+      "get_key": "https://issakib.shop/tool/iskeygenarate",
+      "credit_coupon": "https://issakib.shop/tool/textcredit",
+      "extend": "https://issakib.shop/tool/meyadcoupon",
+      "group": "",
+      "channel": "",
+      "telegram": "https://t.me/issakib",
+      "phone": "",
+      "powered_by": "@issakib"
+    },
+    "tutorials": [
+      {
+        "id": 1,
+        "title": "সেটাপ ভিডিও",
+        "title_en": "SETUP VIDEO",
+        "type": "youtube",
+        "url": "",
+        "video_id": "DxG9SxcFvhI",
+        "ratio": "16:9"
+      }
+    ],
+    "limits": {
+      "tts_max_chars": 300
+    },
+    "cartesia": {
+      "model": "sonic-3.6",
+      "ver": "2026-08-14",
+      "lang": "bn"
+    },
+    "busy_message": "The server is busy. Please use a saved card.",
+    "server_time": 1798172212,
+    "pool_ok": true
+  }
+}

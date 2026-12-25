@@ -13,6 +13,10 @@ Static admin panel for the **IS FF VOICE** Android app (`com.issakib.isffvoice`,
 
 The APK's real data backend is `issakib.shop` (config, key verify, redeem, TTS auth, push token, own-key report). Firebase is used by the APK for FCM push and the locked RTDB. The panel surfaces both: live app data read-only from the signed API, and Firebase data as full CRUD once connected.
 
+### Live config fallback
+
+`issakib.shop` sits behind bot protection that can reject cross-origin calls from some browsers/networks. So **Live App Config** tries the direct call first; if that fails it falls back to `data/config.json` — a snapshot refreshed every 30 minutes by the GitHub Actions workflow [`.github/workflows/config-snapshot.yml`](.github/workflows/config-snapshot.yml) — and clearly labels it as a snapshot with its fetch time. **Key Lookup** needs a direct browser call; it shows the error per key when the host blocks the request.
+
 ## Pages
 
 - **Dashboard** — Firebase + app API status, live config summary, collection counts (when connected).
@@ -45,6 +49,8 @@ js/collections.js   collection schemas + generic CRUD engine
 js/overview.js      dashboard, live app config, key lookup
 js/system.js        setup, activity logs, raw database editor
 js/main.js          router + boot
+data/config.json    app config snapshot (refreshed every 30 min by GitHub Actions)
+.github/workflows/config-snapshot.yml   scheduled snapshot job
 ```
 
 localStorage keys: `issakib_admin_token`, `issakib_admin_token_type`, `issakib_admin_device`, `issakib_admin_logs`.

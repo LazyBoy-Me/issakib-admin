@@ -18,8 +18,10 @@ async function renderSetup(view) {
       ? `<b>Locked — 401 Permission denied.</b> ${hasToken ? 'The saved token was rejected or expired. Replace it below.' : 'No token saved yet. Paste an owner token below.'}`
       : `<b>Connection error:</b> ${esc(fb.error || 'unknown error')}`;
   const tokenTail = hasToken ? `Saved token ends with …${esc(getToken().slice(-6))}. Leave blank to keep it.` : 'No token saved in this browser.';
-  const apiOnline = apiState.ok === true;
-  const apiPill = apiState.ok === null ? badge('neutral', 'not checked') : apiOnline ? badge('ok', 'online') : badge('err', 'offline');
+  const apiPill = apiState.ok === 'live' ? badge('ok', 'online')
+    : apiState.ok === 'snapshot' ? badge('warn', 'snapshot fallback')
+      : apiState.ok === false ? badge('err', 'direct request blocked')
+        : badge('neutral', 'not checked');
 
   view.innerHTML = `
     <div class="section-head">
@@ -82,6 +84,7 @@ async function renderSetup(view) {
       ${kvLine('X-Device', `<code class="inline-code">${esc(getDevice())}</code>`)}
       ${kvLine('X-App-Sig', `<code class="inline-code">${esc(CFG.appSig)}</code>`)}
       ${kvLine('X-Key', 'sent by Key Lookup only (the normalized license key)')}
+      <div class="notice warn" style="margin-top:12px"><b>If the direct request is blocked</b> (the host runs bot protection that can reject cross-origin browser calls): <b>Live App Config</b> falls back to <code class="inline-code">data/config.json</code>, refreshed every 30 minutes by the GitHub Actions workflow <code class="inline-code">.github/workflows/config-snapshot.yml</code>. <b>Key Lookup</b> always needs a direct call from this browser; if it fails, retry after a minute or from another network.</div>
       <div class="form-actions" style="justify-content:flex-start">
         <button class="btn" id="setup-api-test" type="button">Test live config request</button>
         <button class="btn" id="setup-lookup" type="button">Open Key Lookup</button>
@@ -123,7 +126,8 @@ async function renderSetup(view) {
     btn.disabled = true; btn.textContent = 'Testing…';
     const r = await fetchLiveConfig(true);
     btn.disabled = false; btn.textContent = 'Test live config request';
-    if (r.data) toast(`App API online — ${r.data.labels ? r.data.labels.title || 'IS FF VOICE' : 'config ok'}`, 'success');
+    if (r.data && liveConfig.source === 'live') toast(`App API online — ${r.data.labels ? r.data.labels.title || 'IS FF VOICE' : 'config ok'}`, 'success');
+    else if (r.data) toast('Direct request blocked — snapshot data is shown instead', 'info');
     else toast('App API test failed: ' + (r.error || 'unknown error'), 'error');
     renderRoute(true);
   };

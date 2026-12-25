@@ -1,0 +1,71 @@
+name: App config snapshot
+
+# Keeps data/config.json fresh from https://issakib.shop/api/app/config so the
+# static panel can show the live app config even when a browser's direct
+# request is blocked by the host WAF / CORS.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: config-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch live app config
+        shell: bash
+        run: |
+          set -uo pipefail
+          URL="https://issakib.shop/api/app/config"
+          # Stable device header (same one the panel ships with) so repeated
+          # automation looks like the same installed app.
+          DEV="acef9b26e4b10beb1df6c636e6b95827"
+          CODE=$(curl -sS --max-time 25 -o /tmp/config.json -w '%{http_code}' "$URL" \
+            -H 'Accept: application/json' \
+            -H 'X-App-Version: 11' \
+            -H 'X-Lang: en' \
+            -H "X-Device: $DEV" \
+            -H 'X-App-Sig: 0015595be13e80374eddb467bc073d6d8c6c25475adf5d8b4abc53c65c5b825c' || echo 000)
+          echo "HTTP $CODE"
+          head -c 400 /tmp/config.json || true
+          echo
+
+          if [ "$CODE" != "200" ]; then
+            echo "::warning title=Config snapshot::Live API returned HTTP $CODE — keeping the previous snapshot."
+            exit 0
+          fi
+
+          if ! OK=$(node -e "try{const d=JSON.parse(require('fs').readFileSync('/tmp/config.json','utf8'));process.stdout.write(d&&d.ok===true?'1':'0')}catch(e){process.stdout.write('0')}"); then
+            OK=0
+          fi
+          if [ "$OK" != "1" ]; then
+            echo "::warning title=Config snapshot::Response was not a valid ok:true config — keeping the previous snapshot."
+            exit 0
+          fi
+
+          mkdir -p data
+          node -e "
+            const fs = require('fs');
+            const cfg = JSON.parse(fs.readFileSync('/tmp/config.json', 'utf8'));
+            const out = { fetchedAt: new Date().toISOString(), source: 'github-actions', config: cfg };
+            fs.writeFileSync('data/config.json', JSON.stringify(out, null, 2) + '\n');
+          "
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/config.json
+          if git diff --cached --quiet; then
+            echo "Snapshot unchanged."
+          else
+            git commit -m "chore: update app config snapshot"
+            git push
+          fi
