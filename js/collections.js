@@ -310,8 +310,6 @@ async function renderCollection(view, def) {
     if (!list.length) {
       const empty = entries(data).length === 0;
       body.innerHTML = `<div class="empty" style="border:none"><strong>${empty ? 'No ' + esc(def.title.toLowerCase()) + ' yet' : 'No matching records'}</strong>${empty ? 'Create the first record under <code class="inline-code">/' + esc(def.node) + '</code>, or import existing JSON from the Database page.' : 'Try a different search or status filter.'}${empty ? `<br><button type="button" class="btn primary sm" id="col-empty-add">+ Add ${esc(def.singular)}</button>` : ''}</div>`;
-      const b = body.querySelector('#col-empty-add');
-      if (b) b.onclick = () => openRecordEditor(def, null, () => load(true));
       return;
     }
     body.innerHTML = `<table>

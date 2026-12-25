@@ -328,7 +328,9 @@ async function renderLookup(view) {
 
   function resultTableHtml() {
     if (!results.length) return '<div class="empty"><strong>No keys checked yet</strong>Paste one or more keys above and press Verify keys. The API response is shown as-is, with credits, plan kind and expiry parsed when valid.</div>';
-    return `<div class="table-wrap"><table>
+    const netErr = results.find((r) => r.error);
+    const netBanner = netErr ? `<div class="notice warn"><b>Could not reach ${esc(CFG.apiBase)} directly from this browser</b> (${esc(netErr.error)}). The host runs bot protection that can reject cross-origin calls from some networks or IPs, and Key Lookup needs a direct call. Wait a minute or try another network — <b>Live App Config</b> still works via the GitHub Actions snapshot.</div>` : '';
+    return `${netBanner}<div class="table-wrap"><table>
       <thead><tr><th>Key</th><th>Result</th><th>Details</th><th>HTTP</th><th>Actions</th></tr></thead>
       <tbody>${results.map((r, i) => {
         const s = verifySummary(r);
