@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-25T04:16:56.331Z",
-  "source": "seed",
+  "fetchedAt": "2026-12-25T04:43:10.943Z",
+  "source": "github-actions",
   "config": {
     "ok": true,
     "maintenance": false,
@@ -51,7 +51,7 @@
       "lang": "bn"
     },
     "busy_message": "The server is busy. Please use a saved card.",
-    "server_time": 1798172212,
+    "server_time": 1798173790,
     "pool_ok": true
   }
 }
