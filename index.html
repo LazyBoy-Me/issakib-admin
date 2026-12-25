@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050912">
+<meta name="description" content="IS FF VOICE (issakib) admin panel — Firebase RTDB control, live app config and license key lookup.">
+<title>IS FF VOICE — Admin Panel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050912'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='900' font-size='28' text-anchor='middle' fill='%2322d3ee'%3EIS%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">IS</div>
+      <div>
+        <div class="brand-name">IS FF VOICE</div>
+        <div class="brand-sub">issakib · admin panel</div>
+      </div>
+    </div>
+    <nav id="nav">
+      <div class="nav-group">Overview</div>
+      <a class="nav-item" href="#/dashboard" data-route="dashboard"><span class="ico">◈</span>Dashboard</a>
+      <a class="nav-item" href="#/config" data-route="config"><span class="ico">◎</span>Live App Config</a>
+      <a class="nav-item" href="#/lookup" data-route="lookup"><span class="ico">⌕</span>Key Lookup</a>
+
+      <div class="nav-group">Firebase Data</div>
+      <a class="nav-item" href="#/keys" data-route="keys"><span class="ico">⚿</span>Keys</a>
+      <a class="nav-item" href="#/users" data-route="users"><span class="ico">◔</span>Users</a>
+      <a class="nav-item" href="#/voices" data-route="voices"><span class="ico">♪</span>Voices</a>
+      <a class="nav-item" href="#/coupons" data-route="coupons"><span class="ico">◈</span>Coupons</a>
+      <a class="nav-item" href="#/push-tokens" data-route="push-tokens"><span class="ico">➤</span>Push Tokens</a>
+      <a class="nav-item" href="#/reports" data-route="reports"><span class="ico">⚑</span>Reports</a>
+      <a class="nav-item" href="#/notices" data-route="notices"><span class="ico">◉</span>Notices</a>
+
+      <div class="nav-group">System</div>
+      <a class="nav-item" href="#/raw" data-route="raw"><span class="ico">{}</span>Database</a>
+      <a class="nav-item" href="#/activity" data-route="activity"><span class="ico">≡</span>Activity Logs</a>
+      <a class="nav-item" href="#/setup" data-route="setup"><span class="ico">⚙</span>Setup</a>
+    </nav>
+    <div class="side-foot">
+      <a href="https://issakib.shop/" target="_blank" rel="noopener" class="side-link">Open issakib.shop ↗</a>
+      <div class="side-note">RTDB · issakib-default-rtdb</div>
+    </div>
+  </aside>
+  <div id="sidebar-backdrop"></div>
+  <div id="main">
+    <header id="topbar">
+      <button id="menu-btn" aria-label="Menu">☰</button>
+      <div class="top-title">
+        <h1 id="page-title">Dashboard</h1>
+        <div id="page-sub">Live control panel</div>
+      </div>
+      <div class="top-actions">
+        <span id="api-pill" class="pill">● app api</span>
+        <span id="net-pill" class="pill">● firebase</span>
+        <button id="refresh-btn" class="btn btn-ghost" title="Refresh current page">Refresh</button>
+      </div>
+    </header>
+    <main id="view">
+      <div class="loading-block"><div class="spinner"></div><div>Loading…</div></div>
+    </main>
+  </div>
+</div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script src="js/core.js"></script>
+<script src="js/collections.js"></script>
+<script src="js/overview.js"></script>
+<script src="js/system.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
