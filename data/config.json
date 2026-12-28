@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T02:42:43.871Z",
+  "fetchedAt": "2026-12-28T10:58:25.005Z",
   "source": "github-actions",
   "config": {
     "ok": true,
@@ -24,6 +24,8 @@
     "links": {
       "get_key": "https://issakib.shop/tool/iskeygenarate",
       "credit_coupon": "https://issakib.shop/tool/textcredit",
+      "voice_credit_coupon": "https://issakib.shop/tool/textcredit",
+      "buy_credit": "https://issakib.shop/is-ff-voice#packages",
       "extend": "https://issakib.shop/tool/meyadcoupon",
       "group": "",
       "channel": "",
@@ -42,16 +44,35 @@
         "ratio": "16:9"
       }
     ],
+    "login_tutorials": [],
+    "cartesia_tutorials": [],
+    "menu_tutorials": [
+      {
+        "id": 1,
+        "placement": "menu",
+        "title": "সেটাপ ভিডিও",
+        "title_en": "SETUP VIDEO",
+        "language": "",
+        "lang": "",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=DxG9SxcFvhI",
+        "video_id": "DxG9SxcFvhI",
+        "thumb": "https://i.ytimg.com/vi/DxG9SxcFvhI/hqdefault.jpg",
+        "ratio": "16:9"
+      }
+    ],
     "limits": {
       "tts_max_chars": 300
     },
     "cartesia": {
+      "grant_credits": 10000,
+      "pool_budget": 10000,
       "model": "sonic-3.6",
       "ver": "2026-08-14",
       "lang": "bn"
     },
     "busy_message": "The server is busy. Please use a saved card.",
-    "server_time": 1798425763,
+    "server_time": 1798455502,
     "pool_ok": true
   }
 }
