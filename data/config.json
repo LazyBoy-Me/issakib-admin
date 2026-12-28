@@ -1,16 +1,18 @@
 {
-  "fetchedAt": "2026-12-28T10:58:25.005Z",
+  "fetchedAt": "2026-12-28T21:27:15.773Z",
   "source": "github-actions",
   "config": {
     "ok": true,
     "maintenance": false,
     "maintenance_message": "The app is under maintenance. Please try again shortly.",
     "update": {
-      "on": true,
-      "latest_code": 10,
-      "latest_name": "2.8",
-      "url": "https://t.me/issakib/158",
-      "message": "🔄 নতুন ভার্সন 2.8 এসেছে!\r\nআগের অ্যাপটি আনইনস্টল করে নিন, তারপর নতুন অ্যাপটি ইনস্টল করুন।\r\nকোনো সমস্যা হলে টেলিগ্রামে গিয়ে সার্চ করুন: issakib\r\n\r\n🔄 नया वर्ज़न 2.8 आ गया है!\r\nपहले पुराना ऐप अनइंस्टॉल करें, फिर नया ऐप इंस्टॉल करें।\r\nकोई समस्या हो तो टेलीग्राम पर जाकर सर्च करें: issakib\r\n\r\n🔄 New version 2.8is here!\r\nPlease uninstall the old app first, then install the new one.\r\nIf you face any problem, search on Telegram: issakib"
+      "on": false,
+      "force": false,
+      "available": true,
+      "latest_code": 24,
+      "latest_name": "3.5.3",
+      "url": "https://issakib.shop/uploads/apk/IS-FF-VOICE-v24-3d6a26.apk",
+      "message": "নতুন ভার্সন 3.5.3 এসেছে! আপডেট করুন।"
     },
     "message": null,
     "ticker": [],
@@ -33,46 +35,48 @@
       "phone": "",
       "powered_by": "@issakib"
     },
-    "tutorials": [
-      {
-        "id": 1,
-        "title": "সেটাপ ভিডিও",
-        "title_en": "SETUP VIDEO",
-        "type": "youtube",
-        "url": "",
-        "video_id": "DxG9SxcFvhI",
-        "ratio": "16:9"
-      }
-    ],
+    "tutorials": [],
     "login_tutorials": [],
-    "cartesia_tutorials": [],
-    "menu_tutorials": [
+    "home_tutorials": [],
+    "cartesia_tutorials": [
       {
-        "id": 1,
-        "placement": "menu",
-        "title": "সেটাপ ভিডিও",
-        "title_en": "SETUP VIDEO",
+        "id": 4,
+        "placement": "cartesia",
+        "title": "How To Setup Ai Voice Api",
+        "title_en": "",
         "language": "",
         "lang": "",
         "type": "youtube",
-        "url": "https://www.youtube.com/watch?v=DxG9SxcFvhI",
-        "video_id": "DxG9SxcFvhI",
-        "thumb": "https://i.ytimg.com/vi/DxG9SxcFvhI/hqdefault.jpg",
-        "ratio": "16:9"
+        "url": "https://www.youtube.com/watch?v=g_YYtD0vh3s",
+        "video_id": "g_YYtD0vh3s",
+        "thumb": "https://i.ytimg.com/vi/g_YYtD0vh3s/hqdefault.jpg",
+        "ratio": "9:16"
       }
     ],
+    "menu_tutorials": [],
     "limits": {
       "tts_max_chars": 300
     },
     "cartesia": {
       "grant_credits": 10000,
+      "own_limit": 10000,
       "pool_budget": 10000,
       "model": "sonic-3.6",
       "ver": "2026-08-14",
       "lang": "bn"
     },
     "busy_message": "The server is busy. Please use a saved card.",
-    "server_time": 1798455502,
-    "pool_ok": true
+    "server_time": 1798493235,
+    "pool_ok": true,
+    "lock_system_enabled": false,
+    "voice_lock_enabled": false,
+    "voice_unlock_steps": 2,
+    "smartlink_url": "https://araplhn.org/4/316e3aa45294402858cd638c4a8487c3",
+    "tts_lock_enabled": false,
+    "tts_unlock_steps": 2,
+    "unlock_hours": 24,
+    "is_premium": false,
+    "voice_unlocked_until": null,
+    "tts_unlocked_until": null
   }
 }
