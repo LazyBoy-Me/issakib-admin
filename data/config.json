@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T21:27:15.773Z",
+  "fetchedAt": "2026-12-29T03:56:48.992Z",
   "source": "github-actions",
   "config": {
     "ok": true,
@@ -9,12 +9,18 @@
       "on": false,
       "force": false,
       "available": true,
-      "latest_code": 24,
-      "latest_name": "3.5.3",
-      "url": "https://issakib.shop/uploads/apk/IS-FF-VOICE-v24-3d6a26.apk",
-      "message": "নতুন ভার্সন 3.5.3 এসেছে! আপডেট করুন।"
+      "latest_code": 25,
+      "latest_name": "3.5.4",
+      "url": "https://issakib.shop/uploads/apk/IS-FF-VOICE-v25-8cc1d8.apk",
+      "message": "নতুন ভার্সন 3.5.4 এসেছে! আপডেট করুন।"
     },
-    "message": null,
+    "message": {
+      "id": 2,
+      "title": "Please Check New Update",
+      "body": "নতুন ভার্সন আপডেট করে নিন পুরনো ভার্সন এর কাজ ১-২ দিনের মধ্যে অফ হয়ে যাবে",
+      "url": "https://t.me/issakib/178",
+      "mode": "once"
+    },
     "ticker": [],
     "labels": {
       "title": "IS FF VOICE",
@@ -36,7 +42,21 @@
       "powered_by": "@issakib"
     },
     "tutorials": [],
-    "login_tutorials": [],
+    "login_tutorials": [
+      {
+        "id": 5,
+        "placement": "login",
+        "title": "Full Tutorial Video Please Check Aduio Track For Bangla English Hindi",
+        "title_en": "",
+        "language": "বাংলা/English/Hindi",
+        "lang": "বাংলা/English/Hindi",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=dyQ9VUa-vP0",
+        "video_id": "dyQ9VUa-vP0",
+        "thumb": "https://i.ytimg.com/vi/dyQ9VUa-vP0/hqdefault.jpg",
+        "ratio": "9:16"
+      }
+    ],
     "home_tutorials": [],
     "cartesia_tutorials": [
       {
@@ -65,8 +85,14 @@
       "ver": "2026-08-14",
       "lang": "bn"
     },
+    "promo": {
+      "on": true,
+      "text": "📢 এখানে আপনার সাইটের প্রমোশন করুন!",
+      "url": "https://wa.me/+8801902038719",
+      "image": ""
+    },
     "busy_message": "The server is busy. Please use a saved card.",
-    "server_time": 1798493235,
+    "server_time": 1798516606,
     "pool_ok": true,
     "lock_system_enabled": false,
     "voice_lock_enabled": false,
